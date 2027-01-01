@@ -154,7 +154,7 @@ function totals(s) {
 function cart() {
   const s = summary();
   $("#cart").innerHTML =
-    `<div class="items">${s.lines.map((l) => `<div class="row between line"><div><b>${escapeText(l.name)}</b><small>${money(l.amount)}</small></div><div class="row"><button data-id="${l.id}" data-delta="-1" aria-label="Quitar una unidad de ${escapeText(l.name)}">−</button>${l.qty}<button data-id="${l.id}" data-delta="1" aria-label="Añadir una unidad de ${escapeText(l.name)}">+</button></div></div>`).join("") || empty("Elige un producto para comenzar.")}</div>${totals(s)}<br><button class="primary full" id="checkout" ${!s.lines.length || !customer() ? "disabled" : ""}>Finalizar venta</button>`;
+    `<div class="items">${s.lines.map((l) => `<div class="row between line"><div><b>${escapeText(l.name)}</b><small>${money(l.amount)}</small></div><div class="row"><button data-id="${l.id}" data-delta="-1" aria-label="Quitar una unidad de ${escapeText(l.name)}"><svg class="icon i-Minus" aria-hidden="true" focusable="false"><use href="#fa-Minus"/></svg></button>${l.qty}<button data-id="${l.id}" data-delta="1" aria-label="Añadir una unidad de ${escapeText(l.name)}"><svg class="icon i-Plus" aria-hidden="true" focusable="false"><use href="#fa-Plus"/></svg></button></div></div>`).join("") || empty("Elige un producto para comenzar.")}</div>${totals(s)}<br><button class="primary full" id="checkout" ${!s.lines.length || !customer() ? "disabled" : ""}>Finalizar venta</button>`;
 }
 function catalog() {
   const term = $("#filter").value.trim().toLowerCase();
@@ -165,7 +165,7 @@ function catalog() {
       )
       .map(
         (p) =>
-          `<button data-sku="${p.id}" class="tile" ${p.stock === 0 ? "disabled" : ""}><span class="tag">${p.category}</span><b>${escapeText(p.name)}</b><span class="price">${money(p.price)} ＋</span><small>${escapeText(p.id)} · Stock ${p.stock}</small></button>`,
+          `<button data-sku="${p.id}" class="tile" ${p.stock === 0 ? "disabled" : ""}><span class="tag">${p.category}</span><b>${escapeText(p.name)}</b><span class="price">${money(p.price)}<svg class="icon i-Plus" aria-hidden="true" focusable="false"><use href="#fa-Plus"/></svg></span><small>${escapeText(p.id)} · Stock ${p.stock}</small></button>`,
       )
       .join("") ||
     empty(
